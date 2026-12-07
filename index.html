@@ -534,12 +534,12 @@ section{position:relative}
 </div>
 
 <script>
-/* ==== НАСТРОЙКА ==== */
-// Куда отправлять заявки. Пусто = демо-режим (заявка только показывается как отправленная).
-// Укажите URL вебхука (Formspree, Make, свой сервер) — уйдёт POST с JSON.
-// Ключ Web3Forms: заявки приходят письмом на почту, к которой привязан ключ.
-// Пока ключ пустой, форма работает в демо-режиме и никуда не отправляет.
-const WEB3FORMS_KEY = '';
+/* ==== НАСТРОЙКА ОТПРАВКИ ЗАЯВОК ==== */
+// Заявки уходят в Telegram через бота @myelement_applications_bot.
+// TG_CHATS — chat_id всех, кто получает заявки.
+// Новый менеджер: пусть напишет боту любое сообщение, затем его chat_id добавляем в список.
+const TG_TOKEN = '9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
+const TG_CHATS = [831354156]; // Дмитрий (@zacky_tp)
 
 // Фото для галереи: файл в assets/gallery/ и размер плитки:
 // 'big' — 2×2, 'tall' — высокая, 'wide' — широкая, '' — обычная.
@@ -668,26 +668,24 @@ form.addEventListener('submit', async e => {
   try {
     if (data.website) {
       // скрытое поле заполнил бот — делаем вид, что всё ок
-    } else if (WEB3FORMS_KEY) {
-      const r = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Заявка MY ELEMENT: ${data.team}`,
-          from_name: 'Лендинг MY ELEMENT',
-          'Команда': data.team,
-          'Где играют': data.league || '—',
-          'Уровень поддержки': data.tier || '—',
-          'Имя': data.name,
-          'Телефон / Telegram': data.contact,
-        }),
-      });
-      const res = await r.json().catch(() => ({}));
-      if (!r.ok || !res.success) throw new Error(res.message || r.status);
     } else {
-      console.info('Заявка (демо, WEB3FORMS_KEY не задан):', data);
-      await new Promise(r => setTimeout(r, 700));
+      const text = [
+        '🆕 Заявка MY ELEMENT',
+        '',
+        `Команда: ${data.team}`,
+        `Где играют: ${data.league || '—'}`,
+        `Уровень поддержки: ${data.tier || '—'}`,
+        `Имя: ${data.name}`,
+        `Телефон / Telegram: ${data.contact}`,
+      ].join('\n');
+      const results = await Promise.all(TG_CHATS.map(chatId =>
+        fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text }),
+        }).then(r => r.json())
+      ));
+      if (!results.some(r => r.ok)) throw new Error('telegram send failed');
     }
     $('#doneTxt').textContent = `${data.name}, заявка команды «${data.team}» у нас. Менеджер свяжется с вами: ${data.contact}.`;
     form.classList.add('sent');
