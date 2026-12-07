@@ -65,10 +65,16 @@ section{position:relative}
 .nav{display:flex;gap:30px;font-size:15px}
 .nav a{opacity:.8;transition:opacity .2s}.nav a:hover{opacity:1}
 .hdr .btn{height:46px;padding:0 22px;font-size:14px}
-.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;cursor:pointer;place-items:center}
-.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.3s}
-.menu-open .burger span:first-child{transform:translateY(3px) rotate(45deg)}
-.menu-open .burger span:last-child{transform:translateY(-3px) rotate(-45deg)}
+.burger{display:none;width:44px;height:44px;border:none;background:none;cursor:pointer;padding:10px;flex-direction:column;justify-content:center;gap:5px}
+.burger span{display:block;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s,width .3s}
+.burger span:nth-child(1){width:22px}
+.burger span:nth-child(2){width:15px;margin-left:auto}
+.burger span:nth-child(3){width:22px}
+.burger:hover span{background:var(--red)}
+.menu-open .burger span{width:22px}
+.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0;transform:scaleX(.3)}
+.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden;isolation:isolate;background:var(--hero);color:#fff;transition:background-color .8s ease}
@@ -253,7 +259,7 @@ section{position:relative}
 }
 @media (max-width:900px){
   .nav,.hdr .btn{display:none}
-  .burger{display:grid}
+  .burger{display:flex}
   .menu-open .nav{display:flex;position:fixed;inset:76px 0 auto;flex-direction:column;gap:0;background:rgba(10,10,11,.97);padding:10px var(--gut) 30px;font-size:22px}
   .menu-open .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);opacity:1}
   .menu-open .hdr{background:rgba(10,10,11,.97)}
@@ -312,7 +318,7 @@ section{position:relative}
       <a href="#faq">Вопросы</a>
     </nav>
     <a href="#apply" class="btn btn--white">Подать заявку</a>
-    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -504,7 +510,7 @@ section{position:relative}
           <div class="field"><label for="fContact">Телефон или Telegram *</label><input class="inp" id="fContact" name="contact" required placeholder="+7 900 000-00-00 или @ник"></div>
         </div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <label class="consent"><input type="checkbox" id="fAgree" required>Соглашаюсь с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a> и подтверждаю, что всем игрокам команды есть 18 лет.</label>
+        <label class="consent"><input type="checkbox" id="fAgree" required>Я даю согласие на обработку персональных данных и подтверждаю ознакомление с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>. Всем игрокам команды есть 18 лет.</label>
         <p class="err-msg" id="formErr" role="alert"></p>
         <button class="btn btn--blue" type="submit"><span>Отправить заявку</span> <svg><use href="#arrow"/></svg></button>
       </div>
