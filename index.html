@@ -187,7 +187,8 @@ section{position:relative}
 .qa__a{color:var(--gray);padding:0 60px 28px 0;max-width:720px}
 
 /* apply */
-.apply{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;position:relative}
+.apply{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start;position:relative}
+.apply>.rv{position:sticky;top:110px}
 .sec--blue .bg-v{width:min(60vw,820px);right:-14vw;top:-10%}
 .apply h2{font-size:clamp(44px,6vw,92px)}
 .apply__perks{list-style:none;margin-top:34px;display:grid;gap:14px}
@@ -265,6 +266,7 @@ textarea.inp{min-height:88px;resize:vertical;font-family:inherit}
   .menu-open .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);opacity:1}
   .menu-open .hdr{background:rgba(10,10,11,.97)}
   .elig,.faq,.apply{grid-template-columns:1fr}
+  .apply>.rv{position:static}
   .steps{grid-template-columns:1fr}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .mcta.show{transform:none}
