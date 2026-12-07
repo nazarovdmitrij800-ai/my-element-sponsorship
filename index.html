@@ -574,7 +574,24 @@ section{position:relative}
 // TG_CHATS — chat_id всех, кто получает заявки.
 // Новый менеджер: пусть напишет боту любое сообщение, затем его chat_id добавляем в список.
 const TG_TOKEN = '9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
-const TG_CHATS = [831354156, 942188347, 7836599715]; // Дмитрий (@zacky_tp), @melchechnya, @the_attic_in_the_house
+// Заявки получают ВСЕ, кто запустил бота — список собирается автоматически.
+// TG_CHATS_EXTRA — страховка на случай, если авто-список пуст.
+const TG_CHATS_EXTRA = [831354156]; // Дмитрий (@zacky_tp)
+
+async function tgGetChats() {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
+    const d = await r.json();
+    const ids = new Set(TG_CHATS_EXTRA);
+    for (const u of d.result || []) {
+      const chat = (u.message || u.my_chat_member || {}).chat;
+      if (chat && chat.type === 'private') ids.add(chat.id);
+    }
+    return [...ids];
+  } catch {
+    return TG_CHATS_EXTRA;
+  }
+}
 
 // Фото для галереи: файл в assets/gallery/ и размер плитки:
 // 'big' — 2×2, 'tall' — высокая, 'wide' — широкая, '' — обычная.
@@ -713,7 +730,8 @@ form.addEventListener('submit', async e => {
         `Имя: ${data.name}`,
         `Телефон / Telegram: ${data.contact}`,
       ].join('\n');
-      const results = await Promise.all(TG_CHATS.map(chatId =>
+      const chats = await tgGetChats();
+      const results = await Promise.all(chats.map(chatId =>
         fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
