@@ -113,7 +113,7 @@ section{position:relative}
 .perk:hover .bg-v{transform:translate(-6%,-4%) rotate(-4deg)}
 .perk__n{font-family:var(--display);font-size:15px;opacity:.75}
 .perk__ic{width:64px;height:64px;margin:28px 0 auto}
-.perk h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,1.6vw,26px);line-height:1;margin:40px 0 12px;position:relative}
+.perk h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,1.28vw,21px);line-height:1;margin:40px 0 12px;position:relative}
 .perk p{font-size:15px;opacity:.9;position:relative}
 .perk--dark{--c:var(--black)}
 
@@ -220,6 +220,14 @@ section{position:relative}
 .ftr__big{width:100%;height:auto;aspect-ratio:198.7/47.2;color:rgba(255,255,255,.1)}
 .ftr__row{display:flex;justify-content:space-between;align-items:center;gap:20px 30px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:rgba(255,255,255,.6)}
 .ftr__row .logo{width:120px}
+.ftr__legal{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:13px;color:rgba(255,255,255,.45)}
+.ftr__legal summary{cursor:pointer;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:rgba(255,255,255,.75);list-style:none}
+.ftr__legal summary::-webkit-details-marker{display:none}
+.ftr__legal summary::after{content:' +';color:var(--red)}
+.ftr__legal[open] summary::after{content:' –'}
+.ftr__legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 24px;margin-top:20px;line-height:1.65}
+.ftr__legal h4{color:rgba(255,255,255,.85);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.ftr__legal a{color:#fff}
 .ftr__warn{margin-top:30px;padding:16px 20px;border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:13px;color:rgba(255,255,255,.45)}
 
 /* reveal */
@@ -232,7 +240,7 @@ section{position:relative}
 
 @media (max-width:1240px){
   .perks{grid-template-columns:1fr 1fr}
-  .perk h3{font-size:30px}
+  .perk h3{font-size:24px}
 }
 @media (max-width:1100px){
   .hero{padding-top:100px}
@@ -486,18 +494,17 @@ section{position:relative}
         <div class="form__grid">
           <div class="field"><label for="fTeam">Название команды *</label><input class="inp" id="fTeam" name="team" required placeholder="ФК Северный"></div>
           <div class="field"><label for="fLeague">Где играете</label><input class="inp" id="fLeague" name="league" placeholder="Название лиги"></div>
-          <div class="field full"><span class="lbl">Уровень поддержки</span>
-            <div class="chips" role="radiogroup" aria-label="Уровень поддержки">
-              <label class="chip"><input type="radio" name="tier" value="Старт"><span>Старт</span></label>
-              <label class="chip"><input type="radio" name="tier" value="Лига" checked><span>Лига</span></label>
-              <label class="chip"><input type="radio" name="tier" value="Элемент"><span>Элемент</span></label>
-              <label class="chip"><input type="radio" name="tier" value="Не знаю"><span>Помогите выбрать</span></label>
+          <div class="field full"><span class="lbl">Ваша должность</span>
+            <div class="chips" role="radiogroup" aria-label="Ваша должность">
+              <label class="chip"><input type="radio" name="role" value="Капитан" checked><span>Капитан</span></label>
+              <label class="chip"><input type="radio" name="role" value="Игрок"><span>Игрок</span></label>
+              <label class="chip"><input type="radio" name="role" value="Другое"><span>Другое</span></label>
             </div></div>
           <div class="field"><label for="fName">Имя *</label><input class="inp" id="fName" name="name" required autocomplete="given-name" placeholder="Артём"></div>
           <div class="field"><label for="fContact">Телефон или Telegram *</label><input class="inp" id="fContact" name="contact" required placeholder="+7 900 000-00-00 или @ник"></div>
         </div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <label class="consent"><input type="checkbox" id="fAgree" required>Соглашаюсь на обработку персональных данных и подтверждаю, что всем игрокам команды есть 18 лет.</label>
+        <label class="consent"><input type="checkbox" id="fAgree" required>Соглашаюсь с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a> и подтверждаю, что всем игрокам команды есть 18 лет.</label>
         <p class="err-msg" id="formErr" role="alert"></p>
         <button class="btn btn--blue" type="submit"><span>Отправить заявку</span> <svg><use href="#arrow"/></svg></button>
       </div>
@@ -518,8 +525,30 @@ section{position:relative}
     <div class="ftr__row">
       <svg class="logo" role="img" aria-label="MY ELEMENT"><use href="#logo"/></svg>
       <span>Спонсорская программа для любительских команд · Москва и Московская область</span>
+      <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
       <a href="#top">Наверх ↑</a>
     </div>
+    <details class="ftr__legal">
+      <summary>Реквизиты и контакты</summary>
+      <div class="ftr__legal-grid">
+        <div>
+          <h4>ООО «Футбольная лига „АФЛ“»</h4>
+          <p>ОГРН 1165024059155 от 09.11.2016<br>ИНН / КПП 5024170040 / 502401001<br>ОКТМО 46623101001, г. Красногорск<br>ОКПО 05538649<br>ОКВЭД 93.19 — деятельность в области спорта прочая<br>Система налогообложения: УСН 15%</p>
+        </div>
+        <div>
+          <h4>Адрес и контакты</h4>
+          <p>143405, Московская область, г. Красногорск, ул. Вокзальная, д. 15, корпус 1<br>Телефон: <a href="tel:+79162187508">+7 916 218-75-08</a><br>Почта: <a href="mailto:Fadeevaea65@mail.ru">Fadeevaea65@mail.ru</a></p>
+        </div>
+        <div>
+          <h4>Банковские реквизиты</h4>
+          <p>Р/с 40702810038000138828<br>ПАО Сбербанк, г. Москва<br>К/с 30101810400000000225<br>БИК 044525225</p>
+        </div>
+        <div>
+          <h4>Руководитель</h4>
+          <p>Генеральный директор — Фадеева Елена Анатольевна.<br>Действует на основании устава.</p>
+        </div>
+      </div>
+    </details>
     <p class="ftr__warn">Тонизирующий напиток. Не рекомендуется детям до 18 лет, беременным и кормящим женщинам, лицам с повышенной нервной возбудимостью, бессонницей, повышенным артериальным давлением и заболеваниями сердечно-сосудистой системы. Не более 1 банки в сутки.</p>
   </div>
 </footer>
@@ -674,7 +703,7 @@ form.addEventListener('submit', async e => {
         '',
         `Команда: ${data.team}`,
         `Где играют: ${data.league || '—'}`,
-        `Уровень поддержки: ${data.tier || '—'}`,
+        `Должность: ${data.role || '—'}`,
         `Имя: ${data.name}`,
         `Телефон / Telegram: ${data.contact}`,
       ].join('\n');
