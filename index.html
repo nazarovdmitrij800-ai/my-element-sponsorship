@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY ELEMENT — спонсорство любительских команд Москвы</title>
+<meta name="description" content="MY ELEMENT поддерживает любительские футбольные команды Москвы и Московской области: игровая форма, энергетики, инвентарь и денежные призы. Подай заявку.">
+<meta name="theme-color" content="#1329cf">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/tt-autonomous-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"ME Display";src:url(assets/fonts/tt-autonomous-extrabold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"ME Text";src:url(assets/fonts/styrene-a-web-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --blue:#1329cf; --red:#da0033; --orange:#fb9530; --pink:#e63883;
+  --black:#0a0a0b; --white:#fff; --paper:#f2f2ef; --ink:#0a0a0b; --gray:#6b6b72;
+  --hero:var(--blue);
+  --display:"ME Display","Arial Narrow",Impact,sans-serif;
+  --text:"ME Text","Helvetica Neue",Arial,sans-serif;
+  --r:22px; --gut:clamp(16px,4vw,56px); --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--white);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.h2{font-size:clamp(34px,5vw,76px);margin:18px 0 0}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:620px;opacity:.8}
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec--white{background:var(--white);color:var(--ink)}
+.sec--paper{background:var(--paper);color:var(--ink)}
+.sec--black{background:var(--black);color:#fff}
+.sec--red{background:var(--red);color:#fff;overflow:hidden}
+.sec--blue{background:var(--blue);color:#fff;overflow:hidden}
+.bg-v{position:absolute;pointer-events:none;color:rgba(255,255,255,.1)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;
+  font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.02em;background:var(--black);color:#fff;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px -14px rgba(0,0,0,.6)}
+.btn:active{transform:none}
+.btn svg{width:20px;height:20px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn--white{background:#fff;color:var(--ink)}
+.btn--line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn--line:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn--blue{background:var(--blue)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,backdrop-filter .3s}
+.hdr.scrolled{background:rgba(10,10,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{width:150px;height:auto;aspect-ratio:198.7/47.2;color:#fff}
+.nav{display:flex;gap:30px;font-size:15px}
+.nav a{opacity:.8;transition:opacity .2s}.nav a:hover{opacity:1}
+.hdr .btn{height:46px;padding:0 22px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;cursor:pointer;place-items:center}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.3s}
+.menu-open .burger span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden;isolation:isolate;background:var(--hero);color:#fff;transition:background-color .8s ease}
+.pitch{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.pitch svg{width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 45%,rgba(255,255,255,.22),transparent 55%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.18));pointer-events:none}
+.hero__grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;width:100%}
+.hero__text{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(0,0,0,.2);font-size:14px}
+.badge svg{width:16px;height:16px}
+.hero h1{font-size:clamp(32px,5.9vw,100px);margin:26px 0}
+.hero .lead{opacity:.92;max-width:500px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+.cans{position:relative;height:min(76vh,680px);display:grid;place-items:center}
+.cans__v{position:absolute;width:105%;left:0;top:4%;color:rgba(255,255,255,.18);clip-path:inset(0 100% 0 0);animation:draw 1.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+.can{position:absolute;height:86%;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;will-change:transform}
+.can img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 40px 40px rgba(0,0,0,.35))}
+.can[data-pos="0"]{transform:translate(0,0) rotate(-4deg);z-index:3}
+.can[data-pos="1"]{transform:translate(36%,6%) rotate(10deg) scale(.74);z-index:2;filter:brightness(.8)}
+.can[data-pos="2"]{transform:translate(-36%,8%) rotate(-14deg) scale(.7);z-index:1;filter:brightness(.7)}
+.can[data-pos="3"]{transform:translate(0,14%) scale(.6);opacity:0;z-index:0}
+.flavors{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.28);backdrop-filter:blur(10px);z-index:5}
+.flavors button{border:0;background:none;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:13px;color:#fff;display:flex;align-items:center;gap:8px;transition:.25s;white-space:nowrap}
+.flavors button i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.flavors button[aria-pressed="true"]{background:#fff;color:#000}
+
+/* marquee */
+.marquee{background:var(--black);color:#fff;overflow:hidden;transform:rotate(-1.6deg);margin:-26px -20px -10px;position:relative;z-index:3}
+.marquee__track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(22px,2.6vw,36px);text-transform:uppercase;padding:16px 0;white-space:nowrap;display:flex;align-items:center}
+.marquee span::after{content:"";width:24px;height:24px;margin:0 28px;background:var(--hero);transition:background .8s;clip-path:polygon(0 45%,22% 38%,40% 70%,82% 0,100% 6%,44% 100%,30% 100%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* perks */
+.perks__head,.gal__head{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;flex-wrap:wrap}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.perk{position:relative;background:var(--c);color:#fff;border-radius:var(--r);padding:30px;min-height:400px;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.perk:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 50px -24px var(--c)}
+.perk .bg-v{width:90%;right:-22%;bottom:-14%;color:rgba(255,255,255,.16);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.perk:hover .bg-v{transform:translate(-6%,-4%) rotate(-4deg)}
+.perk__n{font-family:var(--display);font-size:15px;opacity:.75}
+.perk__ic{width:64px;height:64px;margin:28px 0 auto}
+.perk h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,1.6vw,26px);line-height:1;margin:40px 0 12px;position:relative}
+.perk p{font-size:15px;opacity:.9;position:relative}
+.perk--dark{--c:var(--black)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,250px);grid-auto-flow:dense;gap:14px;margin-top:60px}
+.gal__item{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#1a1a1d;color:#fff}
+.gal__ph:nth-child(6n+1),.gal__item.is-big{grid-column:span 2;grid-row:span 2}
+.gal__ph:nth-child(6n+4),.gal__item.is-tall{grid-row:span 2}
+.gal__item.is-wide{grid-column:span 2}
+.gal__item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gal__item:hover img{transform:scale(1.05)}
+.gal__ph{cursor:default;display:grid;place-items:center;background:var(--c);color:rgba(255,255,255,.85)}
+.gal__ph .bg-v{width:70%;right:-12%;bottom:-16%}
+.gal__ph div{position:relative;text-align:center;font-size:14px}
+.gal__ph svg.cam{width:40px;height:40px;margin:0 auto 10px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb__x{top:18px;right:18px}.lb__p{left:14px;top:50%;transform:translateY(-50%)}.lb__n{right:14px;top:50%;transform:translateY(-50%)}
+
+/* eligibility */
+.elig{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;position:relative}
+.sec--red .bg-v{width:min(55vw,760px);left:-12vw;bottom:-22%}
+.checks{display:grid;gap:12px}
+.check{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.12);cursor:pointer;transition:.25s;user-select:none}
+.check:hover{background:rgba(255,255,255,.2)}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.check__box{flex:none;width:36px;height:36px;border-radius:11px;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;transition:.25s}
+.check__box svg{width:22px;height:22px;color:var(--red);transform:scale(0) rotate(-20deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.check input:checked ~ .check__box{background:#fff;border-color:#fff}
+.check input:checked ~ .check__box svg{transform:scale(1)}
+.check input:focus-visible ~ .check__box{outline:2px solid #fff;outline-offset:3px}
+.check b{display:block;font-weight:400;font-size:18px}
+.check small{opacity:.8;font-size:14px}
+.meter{margin-top:30px;padding:26px;border-radius:var(--r);background:rgba(0,0,0,.18);transition:.4s}
+.meter__bar{height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0 6px}
+.meter__bar i{display:block;height:100%;width:0;background:#fff;border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter__txt{font-family:var(--display);text-transform:uppercase;font-size:24px;line-height:1.1}
+.meter small{opacity:.8}
+.meter.ok{background:var(--black)}
+.meter .btn{margin-top:18px;display:none}
+.meter.ok .btn{display:inline-flex}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.step{position:relative;background:#fff;border-radius:var(--r);padding:34px 30px 32px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.step:hover{transform:translateY(-6px)}
+.step__n{font-family:var(--display);font-size:120px;line-height:.8;color:var(--c)}
+.step h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:1;margin:30px 0 12px}
+.step p{color:var(--gray);font-size:16px;max-width:320px}
+.step__time{display:inline-block;margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--paper)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.qa{border-bottom:1.5px solid rgba(0,0,0,.12)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;font-size:clamp(18px,1.6vw,22px)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--paper);position:relative;transition:.3s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:.3s}
+.qa summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa[open] summary i{background:var(--blue);color:#fff}
+.qa[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.qa__a{color:var(--gray);padding:0 60px 28px 0;max-width:720px}
+
+/* apply */
+.apply{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;position:relative}
+.sec--blue .bg-v{width:min(60vw,820px);right:-14vw;top:-10%}
+.apply h2{font-size:clamp(44px,6vw,92px)}
+.apply__perks{list-style:none;margin-top:34px;display:grid;gap:14px}
+.apply__perks li{display:flex;gap:12px;align-items:center;font-size:18px}
+.apply__perks svg{width:22px;height:22px;flex:none}
+.form{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(26px,3.5vw,48px);box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.form__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:0 16px}
+.form__grid .full{grid-column:1/-1}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.field>label,.field .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--gray)}
+.inp{width:100%;height:58px;padding:0 20px;border-radius:14px;border:1.5px solid #e1e1de;background:var(--paper);outline:none;transition:border-color .2s,background .2s}
+.inp:focus{border-color:var(--blue);background:#fff}
+.inp::placeholder{color:#a2a2a8}
+.inp.err{border-color:var(--red);background:#fff5f7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:11px 18px;border-radius:999px;border:1.5px solid #e1e1de;font-size:14px;cursor:pointer;transition:.2s}
+.chip span:hover{border-color:var(--ink)}
+.chip input:checked + span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.err-msg{color:var(--red);font-size:14px;margin-bottom:10px}
+.err-msg:empty{display:none}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--gray);margin:4px 0 22px;cursor:pointer}
+.consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.form .btn{width:100%}
+.form__done{display:none;text-align:center;padding:40px 10px}
+.form__done svg{width:90px;height:90px;margin:0 auto 24px;color:var(--blue)}
+.form__done h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,4vw,48px);line-height:1}
+.form__done p{color:var(--gray);margin:16px auto 0;max-width:420px}
+.form.sent .form__body{display:none}
+.form.sent .form__done{display:block;animation:pop .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+
+/* footer */
+.ftr{background:var(--black);color:#fff;padding:70px 0 40px}
+.ftr__big{width:100%;height:auto;aspect-ratio:198.7/47.2;color:rgba(255,255,255,.1)}
+.ftr__row{display:flex;justify-content:space-between;align-items:center;gap:20px 30px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:rgba(255,255,255,.6)}
+.ftr__row .logo{width:120px}
+.ftr__warn{margin-top:30px;padding:16px 20px;border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:13px;color:rgba(255,255,255,.45)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{transition:none;animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+.mcta{display:none}
+
+@media (max-width:1240px){
+  .perks{grid-template-columns:1fr 1fr}
+  .perk h3{font-size:30px}
+}
+@media (max-width:1100px){
+  .hero{padding-top:100px}
+  .hero__grid{grid-template-columns:1fr}
+  .cans{height:460px;max-width:620px;width:100%;margin:20px auto 0}
+  .perks{grid-template-columns:1fr 1fr}
+  .perk{min-height:340px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal__item.is-tall+.gal__item.is-tall{grid-row:span 1}
+}
+@media (max-width:900px){
+  .nav,.hdr .btn{display:none}
+  .burger{display:grid}
+  .menu-open .nav{display:flex;position:fixed;inset:76px 0 auto;flex-direction:column;gap:0;background:rgba(10,10,11,.97);padding:10px var(--gut) 30px;font-size:22px}
+  .menu-open .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);opacity:1}
+  .menu-open .hdr{background:rgba(10,10,11,.97)}
+  .elig,.faq,.apply{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .mcta.show{transform:none}
+  .mcta .btn{width:100%;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hide-sm{display:none}
+  .hero h1{font-size:9.4vw}
+  .hero__cta .btn{width:100%;font-size:15px;padding:0 20px}
+  .cans{height:400px}
+  .flavors button span{display:none}.flavors button{padding:10px}
+  .flavors button i{width:16px;height:16px}
+  .perks{grid-template-columns:1fr}
+  .perk{min-height:0}
+  .perk__ic{margin-bottom:0}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+  .gal__ph:nth-child(6n+4){grid-row:span 1}
+  .gal__item.is-tall+.gal__item.is-tall{grid-row:span 2}
+  .form__grid{grid-template-columns:1fr}
+  .qa__a{padding-right:0}
+  .step__n{font-size:90px}
+  .lb{padding:60px 10px}
+  .lb__p,.lb__n{top:auto;bottom:14px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 198.7 47.2"><g fill="currentColor"><polygon points="173.3,21.7 173.3,27 183,27 183,47.2 189.1,47.2 189.1,27 198.7,27 198.7,21.7"/><rect x="143.6" y="21.7" width="5.6" height="25.5"/><rect x="164.5" y="21.7" width="5.6" height="25.5"/><polygon points="149.7,21.7 158.3,47.2 163.9,47.2 160.7,38.1 155.6,21.7"/><polygon points="79.7,7.3 83.4,7.3 84.8,14.6 89,7.3 93,7.3 90.8,18.5 88.2,18.5 89.9,10.1 85,18.6 83.2,18.6 81.6,10.1 80,18.5 77.5,18.5"/><polygon points="92.1,7.3 95.3,7.3 97.7,11.3 101.4,7.3 104.6,7.3 98.8,13.8 97.9,18.5 95.1,18.5 96,13.8"/><polygon points="0,21.7 0,47.2 22.8,47.2 22.8,41.9 6.1,41.9 6.1,36.4 15.2,36.4 15.2,31.3 6.1,31.3 6.1,26.7 21.4,26.7 21.4,21.7"/><polygon points="26.6,21.7 26.6,47.2 47.8,47.2 47.8,41.8 32.7,41.8 32.7,21.7"/><polygon points="52,21.7 52,47.2 74.8,47.2 74.8,41.9 58.2,41.9 58.2,36.4 67.2,36.4 67.2,31.3 58.2,31.3 58.2,26.7 73.4,26.7 73.4,21.7"/><polygon points="117.6,21.7 117.6,47.2 140.4,47.2 140.4,41.9 123.7,41.9 123.7,36.4 132.8,36.4 132.8,31.3 123.7,31.3 123.7,26.7 139,26.7 139,21.7"/><rect x="78.4" y="21.7" width="5.6" height="25.5"/><rect x="108.7" y="21.7" width="5.6" height="25.5"/><polygon points="109.9,0 96.4,38.1 90.5,21.7 84.7,21.7 93.9,47.2 98.8,47.2 115.8,0"/></g></symbol>
+    <symbol id="v" viewBox="0 0 184.9 184.9"><path fill="currentColor" d="M146.4,0c-0.8,0.6-1.4,1.7-2.1,2.4c-1.2,1.3-2.7,2.6-3.9,3.9c-0.7,0.8-1.6,1.9-2.4,2.4c-0.3,0.2-0.7,0.3-0.8,0.7 c-0.2,0.6,0,2.1-0.6,2.8c-0.5,0.7-1.4,0.6-1.9,1.2c-0.1,0.1-0.2,0.3-0.3,0.5c-2.2,5.4-5.7,13.3-10.3,17.4c-0.3,1.9-1.6,6.4-3.7,9.6 c-0.4,0.6-0.7,1.2-1,1.8c-0.8,2.3-1.8,5.3-2.7,6.8c-0.2,0.3-0.4,0.7-0.6,0.9c-0.3,0.5-0.5,0.5-1,1.1c-0.4,0.6-0.8,1.4-1.2,2.1 c-0.4,0.9-1.3,1.7-2,2.3c-0.6,0.8-1.4,1.5-2,2.3c-0.2,0.3,0,0.6,0.2,1c1,1,0.4,2.6-0.3,3.7c-0.6,1.1-1.4,2.1-2.4,2.9 c-0.7,0.5-0.8,0.9-0.8,1.7c-0.1,1.7-0.5,3.5-1.1,5.1c-0.3,0.9-0.6,1.6-1,2.2c-0.5,0.7-1.1,0.7-1.5,1.5c-0.6,1.5-0.6,3.2-1.3,4.6 c-1,1.7-1,3.9-2.3,5.5C99.2,87,98.9,87,99,87.6c1.1,2.8-2.3,3.2-3.2,5.1c-0.3,0.6-0.3,1.3-0.5,1.9c-0.2,0.5-0.6,1-0.9,1.5 c-0.8,1.5-1.1,3.6-1.8,5.3c-0.2,0.6-0.6,1-0.9,1.4c-0.3,0.6-0.5,1.3-0.8,1.9c-0.7,1.6-1.9,3.2-2,4.8c-0.1,1,0,2.1-0.5,3 c-0.4,0.9-1.1,1.1-1.3,1.8c-0.3,1.6-0.3,3.5-0.6,4.9c-0.5,1.9-2.6,3.3-3.5,5c-1.6,3.5-2.6,7.2-3.4,10.9c-0.1,0.7-0.5,1.2-0.9,1.9 c-0.2,0.5-0.4,1.3-0.7,1.7c-0.5,0.7-1.2,0.1-1.5-0.7c-0.3-0.9-0.5-2-0.8-3c-0.5-1.9-1.2-3.8-1.7-5.8c-0.2-0.9-1-1.5-1.5-2.4 c-0.3-0.7,0-1.4-0.3-1.9c-0.5-0.6-1.1-1.1-1.2-2c-0.1-0.7-0.7-1.3-0.9-1.9c-0.1-0.5,0.1-1.4,0.1-1.9c0-0.4,0.1-1.2,0.2-1.4 c-0.2-1-1.9-7.1-4.7-15.1c-0.2-0.5-0.3-1-0.5-1.4c-0.7-1.9-1.2-3.7-2.2-5.5c-0.5-0.8-1.5-1.2-2.2-1.9c-0.4-0.4-0.9-0.2-1.5-0.2 c-1.4,0.1-2.6-0.8-3.9-1.4c-0.6-0.3-1.3,0-1.9,0.2c-0.7,0.3-1.5-0.1-2.1,0.2c-1,0.7-1.6,2.1-2.9,2.1c-1.7,0.1-1.7-2.4-3.4-2.4 c-0.7,0-1.5,0.7-2.2,0.7c-0.2,0-0.4,0-0.6,0c-0.5,0-0.6,0.5-0.7,0.9c-0.2,0.9-1.2,1.3-2.1,1c-0.3-0.1-0.6-0.2-0.8-0.2 c-0.4-0.1-0.4,0.1-0.4,0.4c0.5,1.3-0.3,2.8-0.4,4.1c0.1,1,0.7,1.4,0.6,2.4c-0.2,2.6,1.2,4.9,1.8,7.4c0.1,0.5,0.4,0.9,0.8,1.2 c0.4,0.3,0.8,0.6,0.9,1c-0.1,3.7,1.4,7.8,2.5,12.3c0.4,1.8,1.2,3.4,1.8,5.1c1.4,3.7,2.4,7.8,3.7,11.5c0.3,1.4,1.3,2.2,2.4,3.1 c1,1,0.3,2.6,0.5,3.9c0.1,0.4,0.2,0.8,0.3,1.2c0.6,1.7,1.7,2.7,2,4.8c0.1,0.4,0.1,0.9,0.2,1.3c0.1,0.6,0.3,1.2,0.5,1.7 c1.2,2.6,2,5.5,2.8,8.3c0.8,2.8,1.9,5.8,3.7,8.1c0.2,0.5,0.1,1.3,0.2,1.9c0.2,0.8,0.6,1.4,0.8,2.2c0.3,1.1,1.5,1.5,2.4,2 c0.7,0.4,1.5,0.4,2.3,1.2c0.6,0.5,1.1,1,1.8,1.3c0.5,0.2,1.1,0.4,1.5,0.8c1.1,0.8,1,2.5,2.4,2.8c1.7,0.1,5.7,0,7.3,0 c1.3,0.1,0.4-1.3,1-2.2c0.4-0.6,0.9,0,1.1,0.4c0.1,0.2,0.2,0.3,0.3,0.4c0.3,0.2,0.7,0,1-0.3c1.7-1.7,3.2-4.3,4.7-3.7 c0.3,0,0.4-0.5,0.4-0.8c0.1-0.6,0.1-1.1,0.4-1.6c0.2-0.3,0.6-0.5,0.8-0.8c2.6-3.2,3.9-7,4.9-11.6c0.4-1.6,1.2-3.4,1.6-5.2 c0.2-0.9,0.5-1.6,1-2.3c0.6-0.9,1.1-2.2,1.7-3.4c0.4-0.7,0.9-1.4,1.2-2.1c0.5-1.2,1.7-1.9,2-3.2c0.8-2.6,1.6-5.2,2-7.9 c0.5-3,1.4-5.6,2.1-8.5c0.5-1.1,1.2-1.3,1.3-2.6c0.5-2.5,1.2-5.1,1.7-7.6c0.2-1,0.6-2.2,0.7-3.2c0.1-1.1-0.5-1.1-0.7-2 c-0.2-1.9,0.5-4.9,0.8-6.5c0.2-1.2,0.8-2.3,1.1-3.5c0.1-1.7,0.5-3.2,1.3-4.7c0.9-1.6,0.9-3,1.5-4.5c0.4-0.9,1.2-1.3,1.5-2.3 c0.1-0.4,0.3-1.2,0.4-1.7c0.2-1,1-1.7,1.4-2.4c0.2-0.4,0-0.9-0.1-1.4c0-0.4,0.4-0.8,0.8-1.3c1.9-2.4,2.9-7.4,3.8-10.9 c1-2.6,0.4-9.5,2.4-12.5c0.4-0.5,0.7-1,0.9-1.6c0.8-1.9,2.7-4.5,3.5-6c0.6-0.9,0.2-1.6,0.2-2.6c0-3.2,3-8,4.7-10.5 c0.5-0.8,0.4-0.6,0.6-1.3c0.1-0.7,0.2-1.4,0.4-2.1c0.8-4.9,2.5-12.9,4.6-18.3c0.4-1.2,0.9-1.8,1.3-2.9c1-2.8,2.4-5.8,2.7-9.8 c0.1-0.8,0.2-1.6,0.4-2.4c0.5-1.7,2-2.9,2-4.8C146.7,1.9,146.9-0.1,146.4,0L146.4,0z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path fill="currentColor" d="M2 12.2 5 11l3.2 5.6L19.6 2.6 22.5 3.8 9.4 21.6H7.2Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" aria-label="MY ELEMENT — на главную"><svg class="logo" role="img" aria-label="MY ELEMENT"><use href="#logo"/></svg></a>
+    <nav class="nav" id="nav">
+      <a href="#perks">Что даём</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#check">Кого берём</a>
+      <a href="#how">Как попасть</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#apply" class="btn btn--white">Подать заявку</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pitch" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2">
+      <rect x="60" y="60" width="1320" height="780"/>
+      <line x1="720" y1="60" x2="720" y2="840"/>
+      <circle cx="720" cy="450" r="130"/><circle cx="720" cy="450" r="5" fill="rgba(255,255,255,.2)"/>
+      <rect x="60" y="250" width="200" height="400"/><rect x="60" y="355" width="70" height="190"/>
+      <rect x="1180" y="250" width="200" height="400"/><rect x="1310" y="355" width="70" height="190"/>
+      <path d="M260 370a90 90 0 0 1 0 160M1180 370a90 90 0 0 0 0 160"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <div class="badge rv"><svg><use href="#pin"/></svg>Москва и Московская область</div>
+      <h1 class="display rv" style="--d:.08s">Играй<br>в своём<br>элементе</h1>
+      <p class="lead rv" style="--d:.16s">MY ELEMENT поддерживает любительские футбольные команды Москвы и области: игровая форма, регулярные поставки энергетиков и инвентарь. Вы — играете, мы — заряжаем.</p>
+      <div class="hero__cta rv" style="--d:.24s">
+        <a href="#apply" class="btn btn--white"><span>Стать командой<span class="hide-sm"> MY ELEMENT</span></span><svg><use href="#arrow"/></svg></a>
+        <a href="#perks" class="btn btn--line">Что мы даём</a>
+      </div>
+    </div>
+
+    <div class="cans" id="cans" aria-label="Вкусы MY ELEMENT">
+      <svg class="cans__v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+      <div class="can" data-i="0"><img src="assets/cans/original.webp" alt="MY ELEMENT Оригинальный" width="714" height="900"></div>
+      <div class="can" data-i="1"><img src="assets/cans/berries.webp" alt="MY ELEMENT Ягодный" width="714" height="900"></div>
+      <div class="can" data-i="2"><img src="assets/cans/tropic.webp" alt="MY ELEMENT Тропический" width="714" height="900"></div>
+      <div class="can" data-i="3"><img src="assets/cans/bubblegum.png" alt="MY ELEMENT Бабл-гам" width="397" height="1000" style="height:82%;margin-top:6%"></div>
+      <div class="flavors" role="group" aria-label="Выбрать вкус">
+        <button data-f="0" style="--c:var(--blue)" aria-pressed="true"><i></i><span>Оригинал</span></button>
+        <button data-f="1" style="--c:var(--red)" aria-pressed="false"><i></i><span>Ягоды</span></button>
+        <button data-f="2" style="--c:var(--orange)" aria-pressed="false"><i></i><span>Тропик</span></button>
+        <button data-f="3" style="--c:var(--pink)" aria-pressed="false"><i></i><span>Бабл-гам</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Энергия новых идей</span><span>Москва и область</span><span>Форма · Энергетики · Инвентарь</span><span>Любительский футбол — тоже футбол</span>
+    <span>Энергия новых идей</span><span>Москва и область</span><span>Форма · Энергетики · Инвентарь</span><span>Любительский футбол — тоже футбол</span>
+  </div>
+</div>
+
+<!-- PERKS -->
+<section class="sec sec--white" id="perks">
+  <div class="wrap">
+    <div class="perks__head">
+      <div>
+        <div class="eyebrow rv">Что получает команда</div>
+        <h2 class="display h2 rv">Мы закрываем всё,<br>кроме голов</h2>
+      </div>
+      <p class="lead rv">Форма, энергия и инвентарь — то, на что обычно скидываются всей командой. Теперь это наша забота.</p>
+    </div>
+
+    <div class="perks">
+      <article class="perk rv" style="--c:var(--blue)">
+        <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+        <span class="perk__n">01</span>
+        <svg class="perk__ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M20 6h16l14 8-5 11-6-3v28H17V22l-6 3-5-11Z"/><path d="M22 6c1 5 11 5 12 0"/></svg>
+        <h3>Игровая форма</h3>
+        <p>Комплект для команды с вашим названием, номерами и логотипом MY ELEMENT.</p>
+      </article>
+      <article class="perk rv" style="--c:var(--red);--d:.08s">
+        <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+        <span class="perk__n">02</span>
+        <svg class="perk__ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8h20l2 6v34a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V14Z"/><path d="M16 14h24M27 22l-4 10h8l-4 10"/></svg>
+        <h3>Энергетики</h3>
+        <p>Регулярные поставки MY ELEMENT для команды. Все вкусы линейки.</p>
+      </article>
+      <article class="perk rv" style="--c:var(--orange);--d:.16s">
+        <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+        <span class="perk__n">03</span>
+        <svg class="perk__ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="28" cy="28" r="22"/><path d="m28 15 9 7-3 11H22l-3-11Z"/><path d="M28 6v9M50 24l-13-2M41 46l-7-13M15 46l7-13M6 24l13-2"/></svg>
+        <h3>Инвентарь</h3>
+        <p>Всё, что нужно для игр и тренировок.</p>
+      </article>
+      <article class="perk perk--dark rv" style="--d:.24s">
+        <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true" style="color:rgba(230,56,131,.45)"><use href="#v"/></svg>
+        <span class="perk__n">04</span>
+        <svg class="perk__ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M16 8h24v10a12 12 0 0 1-24 0Z"/><path d="M16 12H7v4a9 9 0 0 0 9 9M40 12h9v4a9 9 0 0 1-9 9M28 30v10M18 48h20l-2-8H20Z"/></svg>
+        <h3>Денежные призы</h3>
+        <p>Для команд, которые проявят себя в сезоне.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec sec--black" id="gallery">
+  <div class="wrap">
+    <div class="gal__head">
+      <div>
+        <div class="eyebrow rv">Галерея</div>
+        <h2 class="display h2 rv">Так будет выглядеть<br>ваша команда</h2>
+      </div>
+      <p class="lead rv">Команды, которые уже играют в форме MY ELEMENT.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section class="sec sec--red" id="check">
+  <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+  <div class="wrap elig">
+    <div>
+      <div class="eyebrow rv">Кого берём</div>
+      <h2 class="display h2 rv">Проверь команду<br>за 10 секунд</h2>
+      <p class="lead rv" style="margin-top:20px">Неважно, в какой вы лиге и сколько у вас кубков. Важно, что вы играете регулярно и любите футбол.</p>
+      <div class="meter rv" id="meter">
+        <div class="meter__txt" id="meterTxt">Отметь, что про вас</div>
+        <div class="meter__bar"><i id="meterBar"></i></div>
+        <small id="meterSub">0 из 4</small><br>
+        <a href="#apply" class="btn btn--white">Подать заявку <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="checks">
+      <label class="check rv"><input type="checkbox"><span class="check__box"><svg><use href="#tick"/></svg></span><span><b>Играем в Москве или области</b><small>Программа работает только в Московском регионе</small></span></label>
+      <label class="check rv" style="--d:.06s"><input type="checkbox"><span class="check__box"><svg><use href="#tick"/></svg></span><span><b>В команде от 8 игроков</b><small>Постоянный состав, а не сбор на одну игру</small></span></label>
+      <label class="check rv" style="--d:.12s"><input type="checkbox"><span class="check__box"><svg><use href="#tick"/></svg></span><span><b>Играем хотя бы раз в неделю</b><small>Матчи в лиге, турниры или товарищеские игры</small></span></label>
+      <label class="check rv" style="--d:.18s"><input type="checkbox"><span class="check__box"><svg><use href="#tick"/></svg></span><span><b>Всем игрокам 18+</b><small>Энергетики — только для взрослых</small></span></label>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec sec--paper" id="how">
+  <div class="wrap">
+    <div class="eyebrow rv">Как попасть</div>
+    <h2 class="display h2 rv">Три шага до формы</h2>
+    <div class="steps">
+      <div class="step rv" style="--c:var(--blue)"><div class="step__n">1</div><h3>Заявка</h3><p>Заполни короткую форму: название команды, где играете и контакт для связи.</p><span class="step__time">2 минуты</span></div>
+      <div class="step rv" style="--c:var(--red);--d:.08s"><div class="step__n">2</div><h3>Знакомство</h3><p>Менеджер свяжется с вами, задаст пару вопросов и расскажет об условиях.</p></div>
+      <div class="step rv" style="--c:var(--orange);--d:.16s"><div class="step__n">3</div><h3>На поле</h3><p>Получаете форму, энергетики и инвентарь — и выходите играть под MY ELEMENT.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec--white" id="faq">
+  <div class="wrap faq">
+    <div>
+      <div class="eyebrow rv">Вопросы</div>
+      <h2 class="display h2 rv">Частые<br>вопросы</h2>
+    </div>
+    <div class="rv">
+      <details class="qa" open><summary>В каких городах работает программа?<i></i></summary><p class="qa__a">Только в Москве и Московской области. Форму, энергетики и инвентарь привозим сами.</p></details>
+      <details class="qa"><summary>Что если у нас уже есть спонсор?<i></i></summary><p class="qa__a">Если это не другой энергетик или напиток — не проблема. Расскажите о нём менеджеру, и мы найдём место для обоих логотипов.</p></details>
+      <details class="qa"><summary>Можно ли оставить свои клубные цвета?<i></i></summary><p class="qa__a">Можно. Форму сделаем в ваших цветах, а логотип MY ELEMENT аккуратно разместим на груди.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="sec sec--blue" id="apply">
+  <svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+  <div class="wrap apply">
+    <div class="rv">
+      <div class="eyebrow">Заявка</div>
+      <h2 class="display" style="margin-top:18px">Заявка<br>на сезон</h2>
+      <ul class="apply__perks">
+        <li><svg><use href="#tick"/></svg>Без оплаты и скрытых условий</li>
+        <li><svg><use href="#tick"/></svg>Любая лига Москвы и области</li>
+        <li><svg><use href="#tick"/></svg>Менеджер свяжется с вами</li>
+      </ul>
+    </div>
+
+    <form class="form rv" id="form" novalidate style="--d:.1s">
+      <div class="form__body">
+        <div class="form__grid">
+          <div class="field"><label for="fTeam">Название команды *</label><input class="inp" id="fTeam" name="team" required placeholder="ФК Северный"></div>
+          <div class="field"><label for="fLeague">Где играете</label><input class="inp" id="fLeague" name="league" placeholder="Название лиги"></div>
+          <div class="field full"><span class="lbl">Уровень поддержки</span>
+            <div class="chips" role="radiogroup" aria-label="Уровень поддержки">
+              <label class="chip"><input type="radio" name="tier" value="Старт"><span>Старт</span></label>
+              <label class="chip"><input type="radio" name="tier" value="Лига" checked><span>Лига</span></label>
+              <label class="chip"><input type="radio" name="tier" value="Элемент"><span>Элемент</span></label>
+              <label class="chip"><input type="radio" name="tier" value="Не знаю"><span>Помогите выбрать</span></label>
+            </div></div>
+          <div class="field"><label for="fName">Имя *</label><input class="inp" id="fName" name="name" required autocomplete="given-name" placeholder="Артём"></div>
+          <div class="field"><label for="fContact">Телефон или Telegram *</label><input class="inp" id="fContact" name="contact" required placeholder="+7 900 000-00-00 или @ник"></div>
+        </div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="consent"><input type="checkbox" id="fAgree" required>Соглашаюсь на обработку персональных данных и подтверждаю, что всем игрокам команды есть 18 лет.</label>
+        <p class="err-msg" id="formErr" role="alert"></p>
+        <button class="btn btn--blue" type="submit"><span>Отправить заявку</span> <svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="form__done" role="status">
+        <svg><use href="#tick"/></svg>
+        <h3>Заявка у нас!</h3>
+        <p id="doneTxt">Менеджер свяжется с вами в ближайшее время.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <svg class="ftr__big" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="ftr__row">
+      <svg class="logo" role="img" aria-label="MY ELEMENT"><use href="#logo"/></svg>
+      <span>Спонсорская программа для любительских команд · Москва и Московская область</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+    <p class="ftr__warn">Тонизирующий напиток. Не рекомендуется детям до 18 лет, беременным и кормящим женщинам, лицам с повышенной нервной возбудимостью, бессонницей, повышенным артериальным давлением и заболеваниями сердечно-сосудистой системы. Не более 1 банки в сутки.</p>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a href="#apply" class="btn btn--blue">Подать заявку <svg><use href="#arrow"/></svg></a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото">
+  <img id="lbImg" alt="">
+  <button class="lb__x" id="lbX" aria-label="Закрыть">×</button>
+  <button class="lb__p" id="lbP" aria-label="Предыдущее фото">‹</button>
+  <button class="lb__n" id="lbN" aria-label="Следующее фото">›</button>
+</div>
+
+<script>
+/* ==== НАСТРОЙКА ==== */
+// Куда отправлять заявки. Пусто = демо-режим (заявка только показывается как отправленная).
+// Укажите URL вебхука (Formspree, Make, свой сервер) — уйдёт POST с JSON.
+// Ключ Web3Forms: заявки приходят письмом на почту, к которой привязан ключ.
+// Пока ключ пустой, форма работает в демо-режиме и никуда не отправляет.
+const WEB3FORMS_KEY = '';
+
+// Фото для галереи: файл в assets/gallery/ и размер плитки:
+// 'big' — 2×2, 'tall' — высокая, 'wide' — широкая, '' — обычная.
+// Порядок подобран так, чтобы сетка закрывалась без дыр.
+const GALLERY = [
+  ['assets/gallery/01.webp', 'big'],
+  ['assets/gallery/07.webp', 'tall'],
+  ['assets/gallery/04.webp', 'tall'],
+  ['assets/gallery/02.webp', 'wide'],
+  ['assets/gallery/03.webp', 'big'],
+  ['assets/gallery/05.webp', ''],
+  ['assets/gallery/06.webp', ''],
+];
+
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const root = document.documentElement;
+
+/* header + mobile cta */
+const hdr = $('#hdr'), mcta = $('#mcta');
+let applyVisible = false;
+new IntersectionObserver(([e]) => { applyVisible = e.isIntersecting; onScroll(); }, { threshold: .05 }).observe($('#apply'));
+function onScroll() {
+  hdr.classList.toggle('scrolled', scrollY > 20);
+  mcta.classList.toggle('show', scrollY > innerHeight * .8 && !applyVisible);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* mobile menu */
+$('#burger').addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  $('#burger').setAttribute('aria-expanded', open);
+});
+$$('#nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' });
+function observeReveal() { $$('.rv:not(.in)').filter(el => !el.closest('.hero')).forEach(el => io.observe(el)); }
+
+/* hero: flavors rotate cans and recolor hero background */
+const COLORS = ['#1329cf', '#da0033', '#fb9530', '#e63883'];
+const cans = $$('.can'), fBtns = $$('.flavors button');
+let cur = 0, auto, userPicked = false;
+function setFlavor(i) {
+  cur = i;
+  cans.forEach(c => c.dataset.pos = (c.dataset.i - i + 4) % 4);
+  fBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f == i));
+  root.style.setProperty('--hero', COLORS[i]);
+}
+fBtns.forEach(b => b.addEventListener('click', () => { userPicked = true; clearInterval(auto); setFlavor(+b.dataset.f); }));
+setFlavor(0);
+const canAuto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(([e]) => {
+  clearInterval(auto);
+  if (e.isIntersecting && canAuto && !userPicked) auto = setInterval(() => setFlavor((cur + 1) % 4), 4200);
+}).observe($('.hero'));
+
+const cansBox = $('#cans');
+if (matchMedia('(hover:hover)').matches) {
+  cansBox.style.transition = 'transform .4s ease-out';
+  addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    cansBox.style.transform = `translate(${x * -18}px, ${y * -14}px)`;
+  });
+}
+
+/* gallery */
+const gal = $('#gal');
+const PH_COLORS = ['var(--blue)', 'var(--red)', 'var(--orange)', 'var(--pink)', '#1d1d21', 'var(--blue)'];
+if (GALLERY.length) {
+  gal.innerHTML = GALLERY.map(([src, size], i) =>
+    `<button class="gal__item rv${size ? ' is-' + size : ''}" data-i="${i}" aria-label="Открыть фото ${i + 1}"><img src="${src}" alt="Команда MY ELEMENT, фото ${i + 1}" loading="lazy"></button>`).join('');
+} else {
+  gal.innerHTML = PH_COLORS.map(c =>
+    `<div class="gal__item gal__ph rv" style="--c:${c}"><svg class="bg-v" viewBox="0 0 184.9 184.9" aria-hidden="true"><use href="#v"/></svg>
+      <div><svg class="cam" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="14" width="46" height="32" rx="5"/><circle cx="28" cy="30" r="9"/><path d="M19 14l3-6h12l3 6"/></svg>Фото команды скоро</div></div>`).join('');
+}
+observeReveal();
+
+/* lightbox */
+const lb = $('#lb'), lbImg = $('#lbImg');
+let lbI = 0;
+function lbShow(i) { lbI = (i + GALLERY.length) % GALLERY.length; lbImg.src = GALLERY[lbI][0]; lbImg.alt = `Фото ${lbI + 1} из ${GALLERY.length}`; }
+function lbOpen(i) { lbShow(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lbX').focus(); }
+function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+gal.addEventListener('click', e => { const b = e.target.closest('button.gal__item'); if (b) lbOpen(+b.dataset.i); });
+$('#lbX').onclick = lbClose; $('#lbP').onclick = () => lbShow(lbI - 1); $('#lbN').onclick = () => lbShow(lbI + 1);
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose();
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  if (e.key === 'ArrowRight') lbShow(lbI + 1);
+});
+
+/* eligibility checklist */
+const checks = $$('.check input'), meter = $('#meter'), N = checks.length;
+const MSG = ['Отметь, что про вас', 'Хорошее начало', 'Уже половина', 'Почти готово', 'Вы нам подходите!'];
+checks.forEach(c => c.addEventListener('change', () => {
+  const n = checks.filter(x => x.checked).length;
+  $('#meterBar').style.width = n / N * 100 + '%';
+  $('#meterTxt').textContent = n === N ? MSG[4] : MSG[Math.min(n, 3)];
+  $('#meterSub').textContent = n === N ? 'Осталось оставить заявку' : `${n} из ${N}`;
+  meter.classList.toggle('ok', n === N);
+}));
+
+/* form */
+const form = $('#form'), err = $('#formErr');
+form.addEventListener('input', e => e.target.classList.remove('err'));
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  let bad = null;
+  $$('[required]', form).forEach(f => {
+    const ok = f.type === 'checkbox' ? f.checked : f.value.trim();
+    if (f.type !== 'checkbox') f.classList.toggle('err', !ok);
+    if (!ok && !bad) bad = f;
+  });
+  if (bad) {
+    err.textContent = bad.type === 'checkbox' ? 'Нужно согласие на обработку данных.' : 'Заполни обязательные поля — они отмечены *.';
+    bad.focus(); return;
+  }
+  err.textContent = '';
+  const data = Object.fromEntries(new FormData(form));
+  const btn = $('button[type=submit]', form), label = $('span', btn);
+  btn.disabled = true; label.textContent = 'Отправляем…';
+  try {
+    if (data.website) {
+      // скрытое поле заполнил бот — делаем вид, что всё ок
+    } else if (WEB3FORMS_KEY) {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Заявка MY ELEMENT: ${data.team}`,
+          from_name: 'Лендинг MY ELEMENT',
+          'Команда': data.team,
+          'Где играют': data.league || '—',
+          'Уровень поддержки': data.tier || '—',
+          'Имя': data.name,
+          'Телефон / Telegram': data.contact,
+        }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.success) throw new Error(res.message || r.status);
+    } else {
+      console.info('Заявка (демо, WEB3FORMS_KEY не задан):', data);
+      await new Promise(r => setTimeout(r, 700));
+    }
+    $('#doneTxt').textContent = `${data.name}, заявка команды «${data.team}» у нас. Менеджер свяжется с вами: ${data.contact}.`;
+    form.classList.add('sent');
+  } catch {
+    err.textContent = 'Не получилось отправить. Проверь интернет и попробуй ещё раз.';
+  } finally {
+    btn.disabled = false; label.textContent = 'Отправить заявку';
+  }
+});
+</script>
+</body>
+</html>
