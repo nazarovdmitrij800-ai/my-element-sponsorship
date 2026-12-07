@@ -210,6 +210,7 @@ section{position:relative}
 .chip input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
 .err-msg{color:var(--red);font-size:14px;margin-bottom:10px}
 .err-msg:empty{display:none}
+textarea.inp{min-height:88px;resize:vertical;font-family:inherit}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--gray);margin:4px 0 22px;cursor:pointer}
 .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:none}
 .form .btn{width:100%}
@@ -506,6 +507,9 @@ section{position:relative}
               <label class="chip"><input type="radio" name="role" value="Игрок"><span>Игрок</span></label>
               <label class="chip"><input type="radio" name="role" value="Другое"><span>Другое</span></label>
             </div></div>
+          <div class="field full"><label for="fHistory">История команды</label><textarea class="inp" id="fHistory" name="history" rows="3" placeholder="Когда собрались, сколько вас, главные достижения"></textarea></div>
+          <div class="field full"><label for="fSupport">Какая поддержка нужна от спонсора?</label><textarea class="inp" id="fSupport" name="support" rows="3" placeholder="Форма, энергетики, бюджет на сезон…"></textarea></div>
+          <div class="field full"><label for="fProblem">С чем сложнее всего в вашей лиге?</label><textarea class="inp" id="fProblem" name="problem" rows="3" placeholder="Поля, судейство, дисциплина, финансы…"></textarea></div>
           <div class="field"><label for="fName">Имя *</label><input class="inp" id="fName" name="name" required autocomplete="given-name" placeholder="Артём"></div>
           <div class="field"><label for="fContact">Телефон или Telegram *</label><input class="inp" id="fContact" name="contact" required placeholder="+7 900 000-00-00 или @ник"></div>
         </div>
@@ -730,6 +734,9 @@ form.addEventListener('submit', async e => {
         `Должность: ${data.role || '—'}`,
         `Имя: ${data.name}`,
         `Телефон / Telegram: ${data.contact}`,
+        `История команды: ${data.history || '—'}`,
+        `Нужна поддержка: ${data.support || '—'}`,
+        `Проблема в лиге: ${data.problem || '—'}`,
       ].join('\n');
       const chats = await tgGetChats();
       const results = await Promise.all(chats.map(chatId =>
