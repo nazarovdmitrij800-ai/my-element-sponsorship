@@ -575,21 +575,22 @@ section{position:relative}
 // Новый менеджер: пусть напишет боту любое сообщение, затем его chat_id добавляем в список.
 const TG_TOKEN = '9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
 // Заявки получают ВСЕ, кто запустил бота — список собирается автоматически.
-// TG_CHATS_EXTRA — страховка на случай, если авто-список пуст.
+// TG_GROUP — группа, куда летят все заявки. TG_CHATS_EXTRA — страховка на случай, если авто-список пуст.
+const TG_GROUP = -1005655439140; // «АФЛ отдел продаж»
 const TG_CHATS_EXTRA = [831354156]; // Дмитрий (@zacky_tp)
 
 async function tgGetChats() {
   try {
     const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
     const d = await r.json();
-    const ids = new Set(TG_CHATS_EXTRA);
+    const ids = new Set([TG_GROUP, ...TG_CHATS_EXTRA]);
     for (const u of d.result || []) {
       const chat = (u.message || u.my_chat_member || {}).chat;
       if (chat && chat.type === 'private') ids.add(chat.id);
     }
     return [...ids];
   } catch {
-    return TG_CHATS_EXTRA;
+    return [TG_GROUP, ...TG_CHATS_EXTRA];
   }
 }
 
