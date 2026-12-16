@@ -763,7 +763,8 @@ form.addEventListener('submit', async e => {
             league: data.league || '',
             role: data.role || '',
             name: data.name,
-            contact: data.contact,
+            // в таблице убираем «+» из контакта — иначе Sheets считает ячейку формулой и ломает её
+            contact: (data.contact || '').trim().replace(/^\+/, ''),
           }),
         });
       } catch { /* таблица недоступна — не страшно */ }
