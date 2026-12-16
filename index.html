@@ -752,22 +752,28 @@ form.addEventListener('submit', async e => {
       ));
       if (!results.some(r => r.ok)) throw new Error('telegram send failed');
       // Дублируем заявку в Google-таблицу «Входящие».
-      // no-cors: ответ не читаем; сбой таблицы не ломает заявку (Telegram уже ушёл).
-      try {
-        await fetch(SHEETS_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            team: data.team,
-            league: data.league || '',
-            role: data.role || '',
-            name: data.name,
-            // в таблице убираем «+» из контакта — иначе Sheets считает ячейку формулой и ломает её
-            contact: (data.contact || '').trim().replace(/^\+/, ''),
-          }),
-        });
-      } catch { /* таблица недоступна — не страшно */ }
+      // no-cors: ответ не читаем; при сбое сети повторяем до 3 раз — сбой таблицы не ломает заявку.
+      const sheetPayload = JSON.stringify({
+        team: data.team,
+        league: data.league || '',
+        role: data.role || '',
+        name: data.name,
+        // в таблице убираем «+» из контакта — иначе Sheets считает ячейку формулой и ломает её
+        contact: (data.contact || '').trim().replace(/^\+/, ''),
+      });
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await fetch(SHEETS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: sheetPayload,
+          });
+          break;
+        } catch {
+          await new Promise(r => setTimeout(r, 1500));
+        }
+      }
     }
     $('#doneTxt').textContent = `${data.name}, заявка команды «${data.team}» у нас. Менеджер свяжется с вами: ${data.contact}.`;
     form.classList.add('sent');
