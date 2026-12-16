@@ -584,6 +584,8 @@ const TG_TOKEN = '9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
 // TG_GROUP — группа, куда летят все заявки. TG_CHATS_EXTRA — страховка на случай, если авто-список пуст.
 const TG_GROUP = -1005655439140; // «АФЛ отдел продаж»
 const TG_CHATS_EXTRA = [831354156]; // Дмитрий (@zacky_tp)
+// Google-таблица «База 2026» → лист «Входящие» (CRM менеджеров). Скрипт развёрнут как веб-приложение.
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyKbY47_SzaDLvQQfTKaMRl4aQw6wE5lStrF6t-V9HQGYESCUNAseB-rbJCXytL1Mw2RQ/exec';
 
 async function tgGetChats() {
   try {
@@ -749,6 +751,22 @@ form.addEventListener('submit', async e => {
         }).then(r => r.json())
       ));
       if (!results.some(r => r.ok)) throw new Error('telegram send failed');
+      // Дублируем заявку в Google-таблицу «Входящие».
+      // no-cors: ответ не читаем; сбой таблицы не ломает заявку (Telegram уже ушёл).
+      try {
+        await fetch(SHEETS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            team: data.team,
+            league: data.league || '',
+            role: data.role || '',
+            name: data.name,
+            contact: data.contact,
+          }),
+        });
+      } catch { /* таблица недоступна — не страшно */ }
     }
     $('#doneTxt').textContent = `${data.name}, заявка команды «${data.team}» у нас. Менеджер свяжется с вами: ${data.contact}.`;
     form.classList.add('sent');
