@@ -25,7 +25,20 @@
   hero.addEventListener('pointerleave',()=>{ball.style.transform=''});
 
   const form=$('#application');
-  const {goal,position,schedule,adult,player,area}=form.elements;
+  const {goal,position,schedule,adult,player,area,contact}=form.elements;
+  const TG_TOKEN='9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
+  const TG_GROUP=-1005655439140; // «АФЛ отдел продаж»
+  const TG_CHATS_EXTRA=[831354156];
+  const SHEETS_URL='https://script.google.com/macros/s/AKfycbyKbY47_SzaDLvQQfTKaMRl4aQw6wE5lStrF6t-V9HQGYESCUNAseB-rbJCXytL1Mw2RQ/exec';
+  async function tgGetChats(){
+    try{
+      const r=await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
+      const d=await r.json();
+      const ids=new Set([TG_GROUP,...TG_CHATS_EXTRA]);
+      for(const u of d.result||[]){const chat=(u.message||u.my_chat_member||{}).chat;if(chat&&chat.type==='private')ids.add(chat.id)}
+      return [...ids];
+    }catch{return [TG_GROUP,...TG_CHATS_EXTRA]}
+  }
   const choices={
     solo:{guide:'Выбери позицию на поле или впиши свою в анкету.',role:'Моя позиция',example:'Например, вратарь'},
     group:{guide:'Остались с друзьями без команды? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
@@ -72,13 +85,49 @@
     $('.ready output').textContent=n===checks.length?'4 из 4 · Можно подать заявку':n+' из 4 условий';
   }
   checks.forEach(input=>input.addEventListener('change',progress));progress();
-  form.addEventListener('submit',event=>{
+  form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!form.reportValidity())return;
-    const message=['MY ELEMENT · '+goal.selectedOptions[0].textContent,'Имя: '+player.value.trim(),'Город или район: '+area.value.trim(),$('#role-label').textContent+': '+position.value.trim(),$('#time-label').textContent+': '+schedule.value.trim(),$('#adult-note').textContent].join('\n');
-    $('.backup textarea').value=message;
-    backup.hidden=false;
-    window.open($('.backup a').href+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+    const goalLabel=goal.selectedOptions[0].textContent;
+    const roleLabel=$('#role-label').textContent,timeLabel=$('#time-label').textContent;
+    const message=['🆕 Заявка MY ELEMENT · ИГРАЙ ДАЛЬШЕ','',
+      'Цель: '+goalLabel,
+      'Имя: '+player.value.trim(),
+      'Город или район: '+area.value.trim(),
+      roleLabel+': '+position.value.trim(),
+      timeLabel+': '+schedule.value.trim(),
+      'Телефон / Telegram: '+contact.value.trim(),
+      $('#adult-note').textContent].join('\n');
+    const btn=form.querySelector('button[type=submit]');
+    btn.disabled=true;btn.textContent='Отправляем…';
+    try{
+      const chats=await tgGetChats();
+      const results=await Promise.all(chats.map(chatId=>
+        fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message})}).then(r=>r.json()).catch(()=>({ok:false}))
+      ));
+      if(!results.some(r=>r.ok))throw new Error('telegram send failed');
+      // дублируем в таблицу «Входящие» с пометкой «Играй дальше»
+      const payload=JSON.stringify({
+        team:position.value.trim(),
+        league:area.value.trim(),
+        role:'Играй дальше · '+goalLabel,
+        name:player.value.trim(),
+        contact:contact.value.trim().replace(/^\+/,'')
+      });
+      for(let attempt=0;attempt<3;attempt++){
+        try{await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});break}
+        catch{await new Promise(r=>setTimeout(r,1500))}
+      }
+      form.querySelectorAll('label,.pair,button[type=submit],.muted,.backup').forEach(el=>{el.style.display='none'});
+      $('#sent').hidden=false;
+      $('#sentTxt').textContent=player.value.trim()+', заявка у нас. Координатор напишет тебе: '+contact.value.trim();
+    }catch{
+      // запасной путь: открыть чат в Telegram с готовым текстом
+      $('.backup textarea').value=message;
+      backup.hidden=false;
+      window.open($('.backup a').href+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+      btn.disabled=false;btn.innerHTML='Отправить заявку <svg aria-hidden="true"><use href="#arrow"/></svg>';
+    }
   });
   copy.addEventListener('click',async()=>{
     const message=$('.backup textarea');
