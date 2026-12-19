@@ -131,4 +131,25 @@
     try{await navigator.clipboard.writeText(message.value);copy.textContent='Скопировано'}
     catch{message.focus();message.select();copy.textContent='Текст выделен — скопируй его'}
   });
+  // плавное раскрытие вопросов
+  all('.faq details').forEach(d=>{
+    const s=d.querySelector('summary'),c=d.querySelector('p');
+    if(!s||!c)return;
+    s.addEventListener('click',e=>{
+      e.preventDefault();
+      if(d.dataset.anim)return;
+      d.dataset.anim='1';
+      const mb=getComputedStyle(c).marginBottom;
+      c.style.overflow='hidden';
+      if(d.open){
+        const a=c.animate([{height:c.offsetHeight+'px',marginBottom:mb,opacity:1},{height:'0px',marginBottom:'0px',opacity:0}],{duration:240,easing:'ease-in'});
+        a.onfinish=()=>{d.open=false;c.style.overflow='';delete d.dataset.anim};
+      }else{
+        d.open=true;
+        const h=c.offsetHeight;
+        const a=c.animate([{height:'0px',marginBottom:'0px',opacity:0},{height:h+'px',marginBottom:mb,opacity:1}],{duration:280,easing:'ease-out'});
+        a.onfinish=()=>{c.style.overflow='';c.style.height='';delete d.dataset.anim};
+      }
+    });
+  });
 })();
