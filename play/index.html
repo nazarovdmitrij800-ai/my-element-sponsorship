@@ -93,9 +93,11 @@
           <div class="pair"><label>Имя<input name="player" autocomplete="given-name" placeholder="Алексей" required maxlength="60" pattern=".*\S.*"></label><label>Город, район или метро<input name="area" placeholder="Сокольники" required maxlength="100" pattern=".*\S.*"></label></div>
           <label><span id="role-label">Моя позиция</span><input name="position" placeholder="Например, вратарь" required maxlength="150" pattern=".*\S.*"></label>
           <label><span id="time-label">Когда удобно играть</span><input name="schedule" placeholder="По средам после 19:00" required maxlength="180" pattern=".*\S.*"></label>
+          <label>Телефон или Telegram<input name="contact" autocomplete="tel" placeholder="+7 900 000-00-00 или @ник" required maxlength="60" pattern=".*\S.*"></label>
           <label class="consent"><input type="checkbox" name="adult" required><span><b id="adult-note">Мне есть 18 лет.</b> Даю согласие на обработку персональных данных и подтверждаю ознакомление с <a href="../privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</span></label>
-          <button type="submit" class="btn dark">Продолжить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p class="muted">Откроется чат с координатором. Проверь текст и отправь сообщение, чтобы подать заявку.</p>
+          <button type="submit" class="btn dark">Отправить заявку <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="muted">Заявка улетит координатору MY ELEMENT. Если отправка не пройдёт, откроется чат в Telegram с готовым текстом.</p>
+          <div class="sent" id="sent" hidden><p class="sent-title">Заявка у нас!</p><p id="sentTxt"></p></div>
           <div class="backup" hidden><label>Если Telegram открылся без текста, скопируй заявку<textarea readonly rows="6"></textarea></label><button type="button" class="copy">Скопировать</button> <a href="https://t.me/melchechnya" target="_blank" rel="noopener">Открыть чат ↗</a></div>
         </form>
       </div>
