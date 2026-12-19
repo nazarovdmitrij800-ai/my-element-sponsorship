@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 381" fill="#fffdf5" fill-rule="evenodd">
-<title>Команда распалась? Играй дальше</title>
+<title>Хочешь играть в футбол? Найди команду</title>
 <defs>
 <path id="k" d="M0 0H22V39L37 0H60L40 47L61 100H37L22 58V100H0Z"/>
 <path id="o" d="M0 20Q0 -1 23 -1H37Q60 -1 60 20V80Q60 101 37 101H23Q0 101 0 80ZM22 23V77Q22 83 28 83H32Q38 83 38 77V23Q38 17 32 17H28Q22 17 22 23Z"/>
@@ -17,9 +17,11 @@
 <path id="g" d="M0 0H48V19H22V100H0Z"/>
 <path id="sh" d="M0 0H21V82H35V0H57V82H71V0H92V100H0Z"/>
 <path id="e" d="M0 0H49V18H22V40H45V58H22V82H49V100H0Z"/>
-</defs>
-<g transform="translate(51 4) skewX(-7)">
-<g transform="scale(1.13 1)"><use xlink:href="#k"/><use xlink:href="#o" x="65"/><use xlink:href="#m" x="131"/><use xlink:href="#a" x="215"/><use xlink:href="#n" x="283"/><use xlink:href="#d" x="348"/><use xlink:href="#a" x="426"/></g>
-<g transform="translate(0 120) scale(1.09 1)"><use xlink:href="#p"/><use xlink:href="#a" x="60"/><use xlink:href="#c" x="127"/><use xlink:href="#pi" x="192"/><use xlink:href="#a" x="257"/><use xlink:href="#l" x="324"/><use xlink:href="#a" x="393"/><use xlink:href="#c" x="460"/><use xlink:href="#b" x="525"/><use xlink:href="#q" x="588"/></g>
-<g fill="#ffda36" transform="translate(0 251) scale(1.03 1.07)"><use xlink:href="#i"/><use xlink:href="#g" x="67"/><use xlink:href="#p" x="120"/><use xlink:href="#a" x="181"/><use xlink:href="#i" x="249"/><path d="M257 -21H272Q273 -15 279 -15Q286 -15 287 -21H302Q301 -4 279 -4Q258 -4 257 -21Z"/><use xlink:href="#d" x="342"/><use xlink:href="#a" x="420"/><use xlink:href="#l" x="487"/><use xlink:href="#b" x="557"/><use xlink:href="#sh" x="621"/><use xlink:href="#e" x="719"/></g>
-</g></svg>
+<path id="xx" d="M0 0H23L32 30L41 0H64L45 49L65 100H41L32 69L23 100H0L19 49Z"/>
+<path id="ch" d="M0 0H22V38Q22 45 28 45H37V0H59V100H37V63H22Q0 63 0 43Z"/>
+<path id="t" d="M0 0H57V19H40V100H17V19H0Z"/>
+<path id="v" d="M0 0H36Q58 0 58 20V32Q58 44 47 48Q59 50 59 64V80Q59 100 37 100H0ZM22 17V40H30Q36 40 36 34V23Q36 17 30 17ZM22 57V83H31Q37 83 37 77V63Q37 57 31 57Z"/>
+<path id="f" d="M32 0H52V8H61Q84 8 84 30V70Q84 92 61 92H52V100H32V92H23Q0 92 0 70V30Q0 8 23 8H32ZM32 25H27Q21 25 21 32V69Q21 75 27 75H32ZM52 25V75H57Q63 75 63 69V32Q63 25 57 25Z"/>
+<path id="u" d="M0 0H23L32 53L40 0H62L44 81Q40 100 24 100H9V82H18Q23 82 23 77Z"/>
+<path id="be" d="M0 0H54V18H22V36H37Q59 36 59 56V80Q59 100 37 100H0ZM22 54V82H31Q37 82 37 76V60Q37 54 31 54Z"/>
+</defs><g transform="translate(51 4) skewX(-7)"><g fill="#fffdf5" transform="translate(0 0) scale(0.91945 1)"><use xlink:href="#xx" x="0"/><use xlink:href="#o" x="70"/><use xlink:href="#ch" x="135"/><use xlink:href="#e" x="199"/><use xlink:href="#sh" x="253"/><use xlink:href="#b" x="350"/><use xlink:href="#i" x="437"/><use xlink:href="#g" x="503"/><use xlink:href="#p" x="556"/><use xlink:href="#a" x="619"/><use xlink:href="#t" x="687"/><use xlink:href="#b" x="749"/></g><g fill="#fffdf5" transform="translate(0 120) scale(1.17415 1)"><use xlink:href="#v" x="0"/><use xlink:href="#f" x="88"/><use xlink:href="#u" x="177"/><use xlink:href="#t" x="244"/><use xlink:href="#be" x="306"/><use xlink:href="#o" x="370"/><use xlink:href="#l" x="435"/><use xlink:href="#q" x="504"/></g><g fill="#ffda36" transform="translate(0 251) scale(0.92515 1.07)"><use xlink:href="#n" x="0"/><use xlink:href="#a" x="65"/><use xlink:href="#i" x="133"/><path d="M141 -21H156Q157 -15 163 -15Q170 -15 171 -21H186Q185 -4 163 -4Q142 -4 141 -21Z"/><use xlink:href="#d" x="199"/><use xlink:href="#i" x="277"/><use xlink:href="#k" x="367"/><use xlink:href="#o" x="433"/><use xlink:href="#m" x="498"/><use xlink:href="#a" x="582"/><use xlink:href="#n" x="650"/><use xlink:href="#d" x="715"/><use xlink:href="#u" x="793"/></g></g></svg>

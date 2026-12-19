@@ -40,14 +40,14 @@
     }catch{return [TG_GROUP,...TG_CHATS_EXTRA]}
   }
   const choices={
-    solo:{guide:'Выбери позицию на поле или впиши свою в анкету.',role:'Моя позиция',example:'Например, вратарь'},
-    group:{guide:'Остались с друзьями без команды? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
+    solo:{guide:'Выбери позицию на поле. Если пробуешь впервые, нажми «Пока не знаю позицию».',role:'Моя позиция',example:'Например, вратарь'},
+    group:{guide:'Хочешь играть вместе с друзьями? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
     start:{guide:'Хочешь стать капитаном? Расскажи, кого ищешь в свой новый состав.',role:'Кого хочу собрать',example:'Собираю команду для игры 5 на 5',note:'Укажи удобное время и место. Когда найдём игроков со схожим расписанием, поможем вам познакомиться.'},
     sponsor:{guide:'Подайте заявку от команды. Менеджер MY ELEMENT обсудит с вами условия поддержки.',role:'Название и число игроков',example:'ФК Восход, 12 игроков',note:'Для участия нужны минимум 8 взрослых игроков и регулярные матчи в Москве или области.'}
   };
   let current;
   const drafts=new Map();
-  const positions=all('.field button');
+  const positions=all('.field button, .undecided');
   const backup=$('.backup');
   const copy=$('.copy');
   const updatePosition=()=>positions.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent.toLowerCase()===position.value.trim().toLowerCase())));
@@ -60,7 +60,7 @@
     current=goal.value=next;
     const config=choices[next];
     $('#guide').textContent=config.guide;
-    $('.field').hidden=next!=='solo';
+    $('.field').hidden=next!=='solo'; $('.undecided').hidden=next!=='solo';
     $('.group-note').hidden=!config.note;
     $('.group-note p').textContent=config.note||'';
     $('#role-label').textContent=config.role;

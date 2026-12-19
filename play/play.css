@@ -83,3 +83,4 @@ footer{background:var(--ink);color:white;padding-block:55px}.foot-nav{justify-co
   .stripe span { width: max-content; animation: tickerSlide 24s linear infinite; }
   @media (max-width: 700px) { .stripe span { animation-duration: 19s; } }
 }
+.undecided{margin-top:20px;border:1.5px solid var(--ink);padding:12px 19px;border-radius:28px;font-size:15px}.undecided:hover,.undecided[aria-pressed=true]{color:white;background:var(--ink)}.undecided[aria-pressed=true]:before{content:'✓  '}
