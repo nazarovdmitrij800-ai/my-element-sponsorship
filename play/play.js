@@ -25,7 +25,7 @@
   hero.addEventListener('pointerleave',()=>{ball.style.transform=''});
 
   const form=$('#application');
-  const {goal,position,schedule,adult,player,area,contact}=form.elements;
+  const {goal,position,adult,player,area,contact}=form.elements;
   const TG_TOKEN='9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
   const TG_GROUP=-1005655439140; // «АФЛ отдел продаж»
   const TG_CHATS_EXTRA=[831354156];
@@ -43,7 +43,7 @@
     solo:{guide:'Выбери позицию на поле или впиши свою в анкету.',role:'Моя позиция',example:'Например, вратарь'},
     group:{guide:'Остались с друзьями без команды? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
     start:{guide:'Хочешь стать капитаном? Расскажи, кого ищешь в свой новый состав.',role:'Кого хочу собрать',example:'Собираю команду для игры 5 на 5',note:'Укажи удобное время и место. Когда найдём игроков со схожим расписанием, поможем вам познакомиться.'},
-    sponsor:{guide:'Подайте заявку от команды. Менеджер MY ELEMENT обсудит с вами условия поддержки.',role:'Название и число игроков',example:'ФК Восход, 12 игроков',time:'Как часто играете и какая поддержка нужна',when:'Раз в неделю, нужна форма',note:'Для участия нужны минимум 8 взрослых игроков и регулярные матчи в Москве или области.'}
+    sponsor:{guide:'Подайте заявку от команды. Менеджер MY ELEMENT обсудит с вами условия поддержки.',role:'Название и число игроков',example:'ФК Восход, 12 игроков',note:'Для участия нужны минимум 8 взрослых игроков и регулярные матчи в Москве или области.'}
   };
   let current;
   const drafts=new Map();
@@ -54,9 +54,9 @@
   function clearBackup(){backup.hidden=true; $('.backup textarea').value='';copy.textContent='Скопировать'}
   function changeGoal(next) {
     if(next===current) return;
-    if(current)drafts.set(current,{position:position.value,schedule:schedule.value,adult:adult.checked});
+    if(current)drafts.set(current,{position:position.value,adult:adult.checked});
     const draft=drafts.get(next);
-    if(current){position.value=draft?.position??'';schedule.value=draft?.schedule??'';adult.checked=draft?.adult??false}
+    if(current){position.value=draft?.position??'';adult.checked=draft?.adult??false}
     current=goal.value=next;
     const config=choices[next];
     $('#guide').textContent=config.guide;
@@ -65,8 +65,6 @@
     $('.group-note p').textContent=config.note||'';
     $('#role-label').textContent=config.role;
     position.placeholder=config.example;
-    $('#time-label').textContent=config.time||'Когда удобно играть';
-    schedule.placeholder=config.when||'По средам после 19:00';
     $('#adult-note').textContent=next==='sponsor'?'Всем игрокам команды есть 18 лет.':'Мне есть 18 лет.';
     updatePosition();clearBackup();
   }
@@ -89,13 +87,12 @@
     event.preventDefault();
     if(!form.reportValidity())return;
     const goalLabel=goal.selectedOptions[0].textContent;
-    const roleLabel=$('#role-label').textContent,timeLabel=$('#time-label').textContent;
+    const roleLabel=$('#role-label').textContent;
     const message=['🆕 Заявка MY ELEMENT · ИГРАЙ ДАЛЬШЕ','',
       'Цель: '+goalLabel,
       'Имя: '+player.value.trim(),
-      'Город или район: '+area.value.trim(),
       roleLabel+': '+position.value.trim(),
-      timeLabel+': '+schedule.value.trim(),
+      'Город или район: '+area.value.trim(),
       'Телефон / Telegram: '+contact.value.trim(),
       $('#adult-note').textContent].join('\n');
     const btn=form.querySelector('button[type=submit]');
