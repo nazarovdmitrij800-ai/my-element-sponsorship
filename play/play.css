@@ -1,6 +1,6 @@
 @font-face{font-family:Styrene;src:url(../assets/fonts/styrene-a-web-regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Autonomous;src:url(../assets/fonts/tt-autonomous-extrabold.woff2) format('woff2');font-weight:800;font-display:swap}
-:root {--blue:#1936df;--ink:#101435;--gold:#ffda36;--paper:#f6f5eb;--width:min(88%,1460px);--line:rgba(16,20,53,.24)}
+:root {--blue:#0b6e38;--ink:#0e1a13;--gold:#ffda36;--paper:#f5f7ef;--width:min(88%,1460px);--line:rgba(14,26,19,.24)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 Styrene,Arial,sans-serif;-webkit-font-smoothing:antialiased}
