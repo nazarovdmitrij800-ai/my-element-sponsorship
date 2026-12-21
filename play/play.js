@@ -28,7 +28,7 @@
   const {goal,position,adult,player,area,contact}=form.elements;
   // Заявки уходят в Google Apps Script: он пишет строку в таблицу «Входящие»
   // и рассылает уведомление в Telegram от бота. Токена бота на сайте нет.
-  const SHEETS_URL='https://script.google.com/macros/s/AKfycbyKbY47_SzaDLvQQfTKaMRl4aQw6wE5lStrF6t-V9HQGYESCUNAseB-rbJCXytL1Mw2RQ/exec';
+  const SHEETS_URL='https://script.google.com/macros/s/AKfycbxGNL_hhNhMPQeituEJ8gixk4PUDlE6EmFgmwcxWtZ-RHG6Xou7QCac27wHEpqoHrPEow/exec';
   const choices={
     solo:{guide:'Выбери позицию на поле. Если пробуешь впервые, нажми «Пока не знаю позицию».',role:'Моя позиция',example:'Например, вратарь'},
     group:{guide:'Хочешь играть вместе с друзьями? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
