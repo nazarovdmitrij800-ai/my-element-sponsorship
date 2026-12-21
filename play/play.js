@@ -26,19 +26,9 @@
 
   const form=$('#application');
   const {goal,position,adult,player,area,contact}=form.elements;
-  const TG_TOKEN='9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
-  const TG_GROUP=-1005655439140; // «АФЛ отдел продаж»
-  const TG_CHATS_EXTRA=[831354156];
+  // Заявки уходят в Google Apps Script: он пишет строку в таблицу «Входящие»
+  // и рассылает уведомление в Telegram от бота. Токена бота на сайте нет.
   const SHEETS_URL='https://script.google.com/macros/s/AKfycbyKbY47_SzaDLvQQfTKaMRl4aQw6wE5lStrF6t-V9HQGYESCUNAseB-rbJCXytL1Mw2RQ/exec';
-  async function tgGetChats(){
-    try{
-      const r=await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
-      const d=await r.json();
-      const ids=new Set([TG_GROUP,...TG_CHATS_EXTRA]);
-      for(const u of d.result||[]){const chat=(u.message||u.my_chat_member||{}).chat;if(chat&&chat.type==='private')ids.add(chat.id)}
-      return [...ids];
-    }catch{return [TG_GROUP,...TG_CHATS_EXTRA]}
-  }
   const choices={
     solo:{guide:'Выбери позицию на поле. Если пробуешь впервые, нажми «Пока не знаю позицию».',role:'Моя позиция',example:'Например, вратарь'},
     group:{guide:'Хочешь играть вместе с друзьями? Достаточно одной заявки от всей группы.',role:'Сколько вас и кого ищете',example:'Нас трое, нужен вратарь и два защитника',note:'Если хотите играть вместе в новом составе, укажите это в заявке. Постараемся найти вариант для всех.'},
@@ -98,23 +88,27 @@
     const btn=form.querySelector('button[type=submit]');
     btn.disabled=true;btn.textContent='Отправляем…';
     try{
-      const chats=await tgGetChats();
-      const results=await Promise.all(chats.map(chatId=>
-        fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message})}).then(r=>r.json()).catch(()=>({ok:false}))
-      ));
-      if(!results.some(r=>r.ok))throw new Error('telegram send failed');
-      // дублируем в таблицу «Входящие» с пометкой «Играй дальше»
+      // Отправляем в Apps Script: он запишет в «Входящие» с пометкой «Играй дальше»
+      // и разошлёт уведомление в Telegram. no-cors: ответ не читаем, при сбое — 3 попытки.
       const payload=JSON.stringify({
+        src:'play',
         team:position.value.trim(),
         league:area.value.trim(),
         role:'Играй дальше · '+goalLabel,
         name:player.value.trim(),
-        contact:contact.value.trim().replace(/^\+/,'')
+        contact:contact.value.trim(),
+        goalLabel:goalLabel,
+        roleLabel:roleLabel,
+        position:position.value.trim(),
+        area:area.value.trim(),
+        adultText:$('#adult-note').textContent
       });
+      let sent=false;
       for(let attempt=0;attempt<3;attempt++){
-        try{await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});break}
+        try{await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload});sent=true;break}
         catch{await new Promise(r=>setTimeout(r,1500))}
       }
+      if(!sent)throw new Error('send failed');
       form.querySelectorAll('label,.pair,button[type=submit],.muted,.backup').forEach(el=>{el.style.display='none'});
       $('#sent').hidden=false;
       $('#sentTxt').textContent=player.value.trim()+', заявка у нас. Координатор напишет тебе: '+contact.value.trim();

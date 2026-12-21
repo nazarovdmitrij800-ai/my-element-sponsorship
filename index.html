@@ -582,31 +582,11 @@ textarea.inp{min-height:88px;resize:vertical;font-family:inherit}
 
 <script>
 /* ==== НАСТРОЙКА ОТПРАВКИ ЗАЯВОК ==== */
-// Заявки уходят в Telegram через бота @myelement_applications_bot.
-// TG_CHATS — chat_id всех, кто получает заявки.
-// Новый менеджер: пусть напишет боту любое сообщение, затем его chat_id добавляем в список.
-const TG_TOKEN = '9182714706:AAEtVsh7gthCMMi-20rMmxYlFJQnTGk1-Ho';
-// Заявки получают ВСЕ, кто запустил бота — список собирается автоматически.
-// TG_GROUP — группа, куда летят все заявки. TG_CHATS_EXTRA — страховка на случай, если авто-список пуст.
-const TG_GROUP = -1005655439140; // «АФЛ отдел продаж»
-const TG_CHATS_EXTRA = [831354156]; // Дмитрий (@zacky_tp)
-// Google-таблица «База 2026» → лист «Входящие» (CRM менеджеров). Скрипт развёрнут как веб-приложение.
+// Заявки уходят в Google Apps Script: он пишет строку в таблицу «База 2026» → «Входящие»
+// и рассылает уведомление в Telegram от бота @myelement_applicationsbot
+// (всем, кто запускал бота, + группа «АФЛ отдел продаж»).
+// Токен бота хранится только в скрипте — в коде сайта его нет.
 const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyKbY47_SzaDLvQQfTKaMRl4aQw6wE5lStrF6t-V9HQGYESCUNAseB-rbJCXytL1Mw2RQ/exec';
-
-async function tgGetChats() {
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
-    const d = await r.json();
-    const ids = new Set([TG_GROUP, ...TG_CHATS_EXTRA]);
-    for (const u of d.result || []) {
-      const chat = (u.message || u.my_chat_member || {}).chat;
-      if (chat && chat.type === 'private') ids.add(chat.id);
-    }
-    return [...ids];
-  } catch {
-    return [TG_GROUP, ...TG_CHATS_EXTRA];
-  }
-}
 
 // Фото для галереи: файл в assets/gallery/ и размер плитки:
 // 'big' — 2×2, 'tall' — высокая, 'wide' — широкая, '' — обычная.
@@ -736,36 +716,18 @@ form.addEventListener('submit', async e => {
     if (data.website) {
       // скрытое поле заполнил бот — делаем вид, что всё ок
     } else {
-      const text = [
-        '🆕 Заявка MY ELEMENT',
-        '',
-        `Команда: ${data.team}`,
-        `Где играют: ${data.league || '—'}`,
-        `Должность: ${data.role || '—'}`,
-        `Имя: ${data.name}`,
-        `Телефон / Telegram: ${data.contact}`,
-        `История команды: ${data.history || '—'}`,
-        `Нужна поддержка: ${data.support || '—'}`,
-        `Проблема в лиге: ${data.problem || '—'}`,
-      ].join('\n');
-      const chats = await tgGetChats();
-      const results = await Promise.all(chats.map(chatId =>
-        fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text }),
-        }).then(r => r.json())
-      ));
-      if (!results.some(r => r.ok)) throw new Error('telegram send failed');
-      // Дублируем заявку в Google-таблицу «Входящие».
-      // no-cors: ответ не читаем; при сбое сети повторяем до 3 раз — сбой таблицы не ломает заявку.
-      const sheetPayload = JSON.stringify({
+      // Отправляем в Apps Script: он запишет в «Входящие» и разошлёт уведомление в Telegram.
+      // no-cors: ответ не читаем; при сбое сети повторяем до 3 раз.
+      const payload = JSON.stringify({
+        src: 'sponsor',
         team: data.team,
         league: data.league || '',
         role: data.role || '',
         name: data.name,
-        // в таблице убираем «+» из контакта — иначе Sheets считает ячейку формулой и ломает её
-        contact: (data.contact || '').trim().replace(/^\+/, ''),
+        contact: (data.contact || '').trim(),
+        history: data.history || '',
+        support: data.support || '',
+        problem: data.problem || '',
       });
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
@@ -773,7 +735,7 @@ form.addEventListener('submit', async e => {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: sheetPayload,
+            body: payload,
           });
           break;
         } catch {
