@@ -78,10 +78,12 @@
     if(!form.reportValidity())return;
     const goalLabel=goal.selectedOptions[0].textContent;
     const roleLabel=$('#role-label').textContent;
+    const level=form.elements.level.value;
     const message=['🆕 Заявка MY ELEMENT · ИГРАЙ ДАЛЬШЕ','',
       'Цель: '+goalLabel,
       'Имя: '+player.value.trim(),
       roleLabel+': '+position.value.trim(),
+      ...(level?['Уровень игры: '+level]:[]),
       'Город или район: '+area.value.trim(),
       'Телефон / Telegram: '+contact.value.trim(),
       $('#adult-note').textContent].join('\n');
@@ -94,12 +96,13 @@
         src:'play',
         team:position.value.trim(),
         league:area.value.trim(),
-        role:'Играй дальше · '+goalLabel,
+        role:'Играй дальше · '+goalLabel+(level?' · '+level:''),
         name:player.value.trim(),
         contact:contact.value.trim(),
         goalLabel:goalLabel,
         roleLabel:roleLabel,
         position:position.value.trim(),
+        level:level,
         area:area.value.trim(),
         adultText:$('#adult-note').textContent
       });
